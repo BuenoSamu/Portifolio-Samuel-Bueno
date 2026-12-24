@@ -1,0 +1,35 @@
+.laptop3d {
+  position: relative;
+  max-width: 100%;
+  margin-inline: auto;
+  flex: none;
+}
+.laptop3d canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.laptop3d-ruler {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.laptop3d-shadow {
+  position: absolute;
+  left: 12%;
+  width: 76%;
+  bottom: 2%;
+  height: 7%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(15 23 42 / 0.38), transparent);
+}
+.laptop3d-error {
+  display: grid;
+  place-items: center;
+  text-align: center;
+}

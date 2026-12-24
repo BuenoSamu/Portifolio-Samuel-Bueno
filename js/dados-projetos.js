@@ -1,23 +1,14 @@
-// =========================================================
-// DADOS DOS PROJETOS: a única parte que você precisa editar.
-// A chave ("vihva", "bsfood"...) é o id usado no link: projeto.html?id=vihva
-// Campo vazio ou apagado não aparece na página.
-//
-// Campos opcionais para detalhar mais:
-//   papel: "Desenvolvedor...", duracao: "3 meses", status: "Concluído",
-//   problema / processo / solucao / desafios / aprendizados: ["parágrafo"],
-//   resultados: ["item"],
-//   galeria: ["assets/images/tela-1.webp"],
-//   site: "https://..."
-//
-// capa: como o projeto aparece no card de "Outros projetos"
-//   texto: nome em código que aparece na capa, ex.: "<Vihva />"
-//   tom: "clara" ou "escura" (sem tom = azul claro)
-//   imagem: prévia mostrada no hover; sem ela usa a "tela" como logo
-// =========================================================
-
 const PROJETOS = {
   bsfood: {
+    lista: ["home", "profissional"],
+    filtro: "back front",
+    destaque: true,
+    cartao: {
+      contexto: "Build Solutions",
+      texto:
+        "Desenvolvimento de uma plataforma SaaS para apresentação, contratação e assinatura do BsFood, com interface responsiva, integração de pagamentos recorrentes via Stripe e comunicação entre front-end e back-end.",
+    },
+    notebook: "assets/images/BsFood SaaS.webp",
     capa: {
       texto: "<Bsfood />",
       tom: "clara",
@@ -42,6 +33,13 @@ const PROJETOS = {
   },
 
   "forca-de-vendas": {
+    lista: ["home", "profissional"],
+    filtro: "back",
+    cartao: {
+      contexto: "Build Solutions",
+      texto:
+        "Desenvolvimento e manutenção de uma API REST em C# para dar suporte a um aplicativo mobile voltado a operações comerciais, utilizando MySQL para persistência de dados e Postman para testes e validação de endpoints.",
+    },
     capa: {
       texto: "{ API }",
       imagem: "assets/images/ForcaDeVendas.webp",
@@ -62,6 +60,13 @@ const PROJETOS = {
   },
 
   vihva: {
+    lista: ["home", "estudo"],
+    filtro: "front",
+    cartao: {
+      contexto: "Trabalho de conclusão de curso - ETEC",
+      texto:
+        "O Vihva é um aplicativo voltado ao gerenciamento da saúde, desenvolvido para centralizar ferramentas de acompanhamento e cuidado em um só lugar.",
+    },
     capa: {
       texto: "<Vihva />",
       tom: "escura",
@@ -82,6 +87,15 @@ const PROJETOS = {
   },
 
   "medical-center": {
+    lista: ["home", "estudo"],
+    filtro: "front",
+    destaque: true,
+    cartao: {
+      contexto: "Trabalho de conclusão de curso - ETEC",
+      texto:
+        "O Vihva Medical Center é uma plataforma desenvolvida para auxiliar médicos no acompanhamento de pacientes com doenças crônicas. Integrado ao aplicativo Android Vihva, permite monitorar a evolução da saúde dos pacientes, facilitando o acesso a informações importantes e contribuindo para um atendimento mais personalizado, contínuo e eficiente.",
+    },
+    notebook: true,
     capa: {
       texto: "<Vihva - Medical Center />",
     },
@@ -107,6 +121,13 @@ const PROJETOS = {
   },
 
   "vihva-watch": {
+    lista: ["estudo"],
+    filtro: "back front",
+    cartao: {
+      contexto: "Trabalho de conclusão de curso - ETEC",
+      texto:
+        "O Vihva Watch foi criado com o objetivo de oferecer uma solução moderna e eficiente para o gerenciamento de corridas e caminhadas. Com uma interface intuitiva, o aplicativo reúne ferramentas indispensáveis para simplificar e otimizar o controle de seus percursos, garantindo praticidade e eficiência na rotina de seus usuários.",
+    },
     capa: {
       texto: "<Vihva - Watch />",
       tom: "clara",
@@ -126,6 +147,14 @@ const PROJETOS = {
   },
 
   "triagens-api": {
+    lista: ["estudo"],
+    filtro: "back",
+    cartao: {
+      contexto: "Projeto Integrador II",
+      texto:
+        "O Vihva Triagens API é uma API desenvolvida para dar suporte ao processo de triagem e gerenciamento de atendimentos em pronto-socorro. Por meio de seus endpoints, permite registrar, organizar e consultar informações dos pacientes, garantindo a comunicação entre os sistemas e contribuindo para um fluxo de atendimento mais ágil e eficiente.",
+    },
+    notebook: true,
     capa: {
       texto: "<Vihva - Triagens />",
     },
@@ -149,6 +178,14 @@ const PROJETOS = {
   },
 
   "triagens-web": {
+    lista: ["estudo"],
+    filtro: "front",
+    cartao: {
+      contexto: "Projeto Integrador II",
+      texto:
+        "Desenvolvimento da interface web do Sistema de Atendimentos de Pronto-Socorro, permitindo o gerenciamento e acompanhamento dos atendimentos, cadastro de pacientes e execução das etapas de triagem e consulta. O protótipo utiliza armazenamento local no navegador para simular o funcionamento do sistema.",
+    },
+    notebook: true,
     capa: {
       texto: "<Vihva - Triagens />",
       tom: "clara",
@@ -174,6 +211,14 @@ const PROJETOS = {
   },
 
   "smart-news": {
+    lista: ["estudo"],
+    filtro: "back front",
+    cartao: {
+      contexto: "Tecnologias em TI",
+      texto:
+        "O Smart News é um sistema desenvolvido para facilitar o acompanhamento de notícias relevantes de acordo com as preferências do usuário. A partir dos interesses informados, realiza buscas por conteúdos relacionados e utiliza resumos para apresentar as principais informações de forma mais prática e objetiva, reduzindo o tempo necessário para se manter atualizado.",
+    },
+    notebook: true,
     capa: {
       texto: "<Smart News />",
       tom: "escura",

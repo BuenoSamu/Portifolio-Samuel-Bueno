@@ -32,7 +32,7 @@
     const oldPosition = target.style.position;
     if (getComputedStyle(target).position === "static")
       target.style.position = "relative";
-    const ruler = el("vp3d-ruler", target); // converte %, rem, vh etc. em pixels
+    const ruler = el("vp3d-ruler", target);
     const root = el("vp3d", target);
     const shadow = el("vp3d-shadow", root);
     root.setAttribute("role", "img");
@@ -143,7 +143,6 @@
       body.translate(0, 0, -(d - bevel * 2) / 2);
       phone.add(new T.Mesh(body, metal));
 
-      // Botões laterais: [lado, posição vertical, comprimento]
       [
         [1, 0.17, 0.13],
         [-1, 0.23, 0.09],
@@ -163,7 +162,6 @@
         phone.add(b);
       });
 
-      // Divisórias de antena
       [-1, 1].forEach((sx) =>
         [-1, 1].forEach((sy) => {
           const line = new T.Mesh(
@@ -210,7 +208,6 @@
         sh / 2 - unit * 0.08,
       );
 
-      // Reflexo discreto no vidro
       const c = Object.assign(document.createElement("canvas"), {
         width: 256,
         height: 256,
@@ -251,7 +248,6 @@
       ctx.fillStyle = cfg.screenBackground;
       ctx.fillRect(0, 0, W, H);
       if (img) {
-        // SVG sem tamanho próprio assume a proporção da tela
         const iw = img.naturalWidth || W,
           ih = img.naturalHeight || H;
         const k = (cfg.fit === "contain" ? Math.min : Math.max)(W / iw, H / ih);
@@ -270,7 +266,7 @@
     function loadImage() {
       const token = ++imageToken,
         src = cfg.screenImage;
-      if (cache?.src === src) return paint(cache.img); // não pisca ao redimensionar
+      if (cache?.src === src) return paint(cache.img);
       paint(null);
       if (!src) return;
       const img = new Image();
@@ -291,7 +287,6 @@
     function environment() {
       const env = new T.Scene();
       env.background = new T.Color(0x30353d);
-      // [x, y, z, largura, altura, intensidade]
       [
         [-6, 2, 3, 2, 10, 4],
         [6, 0, 2, 1.2, 9, 2.5],
@@ -337,15 +332,15 @@
 
     function frame(now) {
       raf = requestAnimationFrame(frame);
-      const dt = Math.min((now - last) / 1000 || 0, 0.05); // evita saltos ao voltar à aba
+      const dt = Math.min((now - last) / 1000 || 0, 0.05);
       last = now;
       if (!visible) return;
       const calm = cfg.respectReducedMotion && reduced.matches;
       time += dt * cfg.animationSpeed * (calm ? 0.4 : 1);
-      const t = (time * Math.PI * 2) / 7; // ciclo principal de 7 s
+      const t = (time * Math.PI * 2) / 7;
       const rad = Math.PI / 180;
       const amp =
-        Math.min(Math.abs(cfg.rotationIntensity), 35) * (calm ? 0.45 : 1); // limite: tela sempre visível
+        Math.min(Math.abs(cfg.rotationIntensity), 35) * (calm ? 0.45 : 1);
       phone.rotation.set(
         calm ? 0 : Math.sin(t * 0.5 + 1) * 2 * rad,
         Math.sin(t) * amp * rad,
@@ -368,7 +363,6 @@
         renderer.toneMapping = T.ACESFilmicToneMapping;
         root.appendChild(renderer.domElement);
         scene = new T.Scene();
-        // Distância calculada para enquadrar 11,6 unidades de altura
         const dist = 5.8 / Math.tan((11 * Math.PI) / 180);
         camera = new T.PerspectiveCamera(22, 1, dist - 20, dist + 20);
         camera.position.z = dist;

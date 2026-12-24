@@ -1,0 +1,49 @@
+:is(.vp3d, .laptop3d) {
+  position: relative;
+  max-width: 100%;
+  margin-inline: auto;
+  flex: none;
+}
+
+:is(.vp3d, .laptop3d) canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+:is(.vp3d-ruler, .laptop3d-ruler) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+:is(.vp3d-shadow, .laptop3d-shadow) {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(15 23 42 / 0.36), transparent);
+}
+
+.vp3d-shadow {
+  left: 22%;
+  right: 22%;
+  bottom: 1%;
+  height: 4%;
+}
+
+.laptop3d-shadow {
+  left: 12%;
+  width: 76%;
+  bottom: 2%;
+  height: 7%;
+}
+
+.laptop3d-error {
+  display: grid;
+  place-items: center;
+  text-align: center;
+}

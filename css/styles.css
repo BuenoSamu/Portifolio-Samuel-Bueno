@@ -1,66 +1,47 @@
-/* =========================================================
-   PAINEL DE CONTROLE
-   Para mudar o visual, altere apenas os valores deste bloco.
-   ========================================================= */
 :root {
-  /* Cores base */
   --cor-branco: #ffffff;
   --cor-borda: #3b6085;
   --cor-fundo: #fff7ef;
   --cor-shadow: #65a9c9;
 
-  /* Estilo flat: borda, cantos e sombra dura de cartões e botões */
-  --borda: 2px solid var(--cor-borda); /* para remover: none */
+  --borda: 2px solid var(--cor-borda);
   --raio: 14px;
   --sombra: 4px 4px 0 var(--cor-shadow);
   --sombra-hover: 7px 7px 0 var(--cor-shadow);
-
-  /* Container principal */
   --container-largura: 1200px;
-  --container-espaco: 32px; /* respiro interno */
+  --container-espaco: 32px;
   --distancia-foto-texto: clamp(32px, 5vw, 100px);
-
-  /* Conjunto da foto */
-  --tamanho: 430px; /* tamanho máximo: blob, linha e estrela acompanham */
+  --tamanho: 430px;
   --foto-largura: min(var(--tamanho), 35vw, 64vh);
-  --composicao-foto-perfil-x: 7%; /* + vai para a direita */
-  --composicao-foto-perfil-y: -2%; /* + vai para baixo */
-
-  /* Foto */
+  --composicao-foto-perfil-x: 7%;
+  --composicao-foto-perfil-y: -2%;
   --moldura-espessura: clamp(3px, 1.6vw, 3.5px);
   --moldura-cor: var(--cor-branco);
-
-  /* Blob colorido */
   --blob-x: -20%;
   --blob-y: 10%;
+
   --blob-preenchimento: linear-gradient(
     215deg,
     var(--cor-shadow) 5%,
     var(--cor-borda) 75%
   );
-  --blob-rastro-cor: var(--cor-fundo); /* bolhas do cursor sobre o blob */
-  --blob-rastro-opacidade: 0.28;
 
-  /* Estrela: números sem "%", em % do tamanho do conjunto.
-     Cores da estrela e da linha ficam nos arquivos em assets/icons. */
+  --blob-rastro-cor: var(--cor-fundo);
+  --blob-rastro-opacidade: 0.28;
   --estrela-url: url("../assets/icons/estrela.svg");
   --estrela-tamanho: 20;
   --estrela-topo: 10;
   --estrela-direita: -3;
-  --estrela-giro: 10s; /* tempo de uma volta: menor = mais rápido */
-
-  /* Animação de entrada */
+  --estrela-giro: 10s;
   --suave: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* ---------- Base ---------- */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-/* Rolagem suave sem JS; com JS, a rolagem animada fica no main.js */
 html {
   scroll-behavior: smooth;
 }
@@ -72,7 +53,6 @@ body {
   font-family: system-ui, sans-serif;
 }
 
-/* ---------- Seções da página ---------- */
 .secao {
   min-height: 100vh;
   min-height: 100svh;
@@ -82,16 +62,14 @@ body {
 }
 
 .secao:focus {
-  outline: none; /* foco passado pelo JS ao chegar na seção */
+  outline: none;
 }
 
-/* Largura padrão do conteúdo de qualquer seção */
 .container-principal,
 .secao-conteudo {
   width: min(var(--container-largura), 100% - 32px);
 }
 
-/* ---------- Início: foto à esquerda, texto à direita ---------- */
 .container-principal {
   padding: var(--container-espaco);
   display: grid;
@@ -109,7 +87,6 @@ body {
   margin: calc(var(--foto-largura) * 0.1) calc(var(--foto-largura) * 0.13);
 }
 
-/* Todos os SVGs principais ocupam o elemento pai */
 #reveal,
 #shadow-reveal,
 .perfil-image,
@@ -123,10 +100,8 @@ body {
   display: block;
 }
 
-/* ---------- Camada 0: linha da estrela cadente ---------- */
 .contorno {
   position: absolute;
-  /* 120% e -10%: folga do viewBox para a curva não ser cortada */
   width: 120%;
   height: 120%;
   left: -10%;
@@ -136,7 +111,6 @@ body {
   animation: aparecer 1.2s 0.5s ease backwards;
 }
 
-/* ---------- Camada 1: blob colorido ---------- */
 .shadow-blob {
   position: absolute;
   width: 100%;
@@ -159,7 +133,6 @@ body {
   opacity: var(--blob-rastro-opacidade);
 }
 
-/* ---------- Camada 2: foto ---------- */
 .container {
   position: absolute;
   inset: 0;
@@ -170,7 +143,6 @@ body {
   border-radius: 50%;
 }
 
-/* Brilho interno que dá volume à foto */
 .container::after {
   content: "";
   position: absolute;
@@ -186,7 +158,6 @@ body {
   border-radius: 50%;
 }
 
-/* ---------- Camada 3: estrela ---------- */
 .estrela {
   position: absolute;
   z-index: 3;
@@ -204,7 +175,6 @@ body {
   animation: girar var(--estrela-giro) linear infinite;
 }
 
-/* ---------- Texto ---------- */
 .conteudo-texto {
   min-width: 0;
   line-height: 1.6;
@@ -216,13 +186,11 @@ body {
   white-space: nowrap;
 }
 
-/* Título principal: maior destaque */
 .conteudo-texto h1 {
   margin-bottom: 8px;
   font-size: clamp(1.5rem, 3vw, 2.5rem);
 }
 
-/* Linha animada: menor e separada */
 .conteudo-texto h2 {
   margin-bottom: 16px;
   font-size: clamp(1.1rem, 2vw, 1.5rem);
@@ -237,7 +205,6 @@ body {
   font-size: 1.25rem;
 }
 
-/* ---------- Redes sociais ---------- */
 .social-links {
   display: flex;
   gap: 18px;
@@ -245,23 +212,26 @@ body {
 }
 
 .social-links a {
-  position: relative; /* âncora do rótulo */
+  position: relative;
   display: grid;
   place-items: center;
   width: 55px;
   height: 55px;
   color: var(--cor-borda);
-  font-size: 22px;
   text-decoration: none;
   border: 3px solid var(--cor-borda);
   border-radius: 50%;
   transition:
-    color 0.3s,
     background-color 0.3s,
     transform 0.3s;
 }
 
-/* Rótulo com o nome da plataforma (lido do aria-label) */
+.social-links img {
+  width: 22px;
+  height: 22px;
+  transition: filter 0.3s;
+}
+
 .social-links a::after {
   content: attr(aria-label);
   position: absolute;
@@ -281,15 +251,13 @@ body {
     visibility 0.2s;
 }
 
-/* Mouse em cima ou foco pelo teclado */
 .social-links a:is(:hover, :focus-visible) {
-  color: var(--cor-branco);
   background-color: var(--cor-borda);
   transform: translateY(-5px);
 }
 
-.social-links a:is(:hover, :focus-visible)::after {
-  color: var(--cor-borda);
+.social-links a:is(:hover, :focus-visible) img {
+  filter: brightness(0) invert(1);
 }
 
 .social-links a:is(:hover, :focus-visible)::after {
@@ -298,12 +266,10 @@ body {
   translate: -50% 0;
 }
 
-/* Efeito ao clicar */
 .social-links a:active {
   transform: translateY(-2px) scale(0.95);
 }
 
-/* ---------- Navbar ---------- */
 #inicio {
   position: relative;
 }
@@ -376,7 +342,6 @@ body {
   transform: translateY(0) scale(0.97);
 }
 
-/* ---------- Sobre mim ---------- */
 .sobre {
   --marco-tamanho: 32px;
   --marco-espaco: 20px;
@@ -384,7 +349,6 @@ body {
   align-items: start;
 }
 
-/* Cabeçalho comum a Sobre, Projetos e Contato */
 .sobre-topo {
   margin-bottom: 72px;
 }
@@ -407,7 +371,6 @@ body {
   line-height: 1.6;
 }
 
-/* Cada bloco: rótulo à esquerda, texto à direita */
 .bloco {
   display: grid;
   grid-template-columns: 200px minmax(0, 1fr);
@@ -438,7 +401,6 @@ body {
   filter: brightness(0) invert(1);
 }
 
-/* Linha do tempo: tracejado azul ligando as estrelas */
 .linha-tempo {
   position: relative;
   display: grid;
@@ -460,7 +422,6 @@ body {
   position: relative;
 }
 
-/* Estrela giratória que marca cada item (o fundo esconde o tracejado) */
 .linha-item::before {
   content: "";
   position: absolute;
@@ -531,7 +492,6 @@ body {
   gap: 24px;
 }
 
-/* Texto longo em um cartão flat com sombra dura */
 .relato {
   max-width: 72ch;
   margin-top: 32px;
@@ -563,10 +523,8 @@ body {
   border-radius: 999px;
 }
 
-/* ---------- Projetos ---------- */
 .projetos {
   align-items: start;
-  cursor: pointer;
   padding-block: 96px 80px;
 }
 
@@ -616,6 +574,7 @@ body {
 .projeto {
   position: relative;
   display: flex;
+  cursor: pointer;
   flex-direction: column;
   background: var(--cor-branco);
   border: var(--borda);
@@ -632,7 +591,6 @@ body {
   box-shadow: 10px 10px 0 var(--cor-shadow);
 }
 
-/* Capa em formato de janela de navegador */
 .capa {
   position: relative;
   display: grid;
@@ -641,8 +599,11 @@ body {
   overflow: hidden;
   border-bottom: var(--borda);
   border-radius: 12px 12px 0 0;
+  padding-inline: 16px;
   background: var(--cor-shadow);
   color: var(--cor-branco);
+  text-align: center;
+  text-wrap: balance;
   font:
     700 2rem ui-monospace,
     monospace;
@@ -671,7 +632,6 @@ body {
   background: var(--cor-borda);
 }
 
-/* Logo ou nome inicial: some no hover, dando lugar à prévia */
 .capa-logo,
 .capa .capa-preview {
   transition: opacity 0.3s ease;
@@ -683,7 +643,6 @@ body {
   opacity: 0;
 }
 
-/* Imagem de logo: preserva as proporções e não corta */
 .capa .capa-preview-logo {
   object-fit: contain;
   padding: 12px;
@@ -698,7 +657,6 @@ body {
   opacity: 1;
 }
 
-/* Estrela como selo do destaque */
 .selo {
   position: absolute;
   top: -24px;
@@ -739,7 +697,6 @@ body {
   border-top: 3px dashed var(--cor-shadow);
 }
 
-/* No computador o destaque ocupa duas colunas */
 @media (min-width: 1000px) {
   .projeto-destaque {
     grid-column: span 2;
@@ -750,7 +707,32 @@ body {
   }
 }
 
-/* ---------- Botões ---------- */
+.pagina-projetos .grade-projetos {
+  gap: 48px 40px;
+}
+
+.pagina-projetos .sobre-titulo {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+.pagina-projetos .sobre-rabisco {
+  width: 170px;
+  margin-top: 8px;
+}
+
+.grupo {
+  margin-bottom: 64px;
+}
+
+.grupo .trilha-titulo {
+  display: inline-flex;
+  margin-bottom: 40px;
+}
+
+.grupo:not(:has(.projeto:not([hidden]))) {
+  display: none;
+}
+
 .projetos-rodape {
   display: flex;
   justify-content: center;
@@ -772,7 +754,6 @@ body {
   box-shadow: var(--sombra);
 }
 
-/* Ícone branco por padrão (botão azul) */
 .botao-icone {
   width: 20px;
   height: 20px;
@@ -780,14 +761,12 @@ body {
   transition: translate 0.25s var(--suave);
 }
 
-/* Botão claro, para fundos escuros (ex.: Baixar currículo) */
 .botao-claro {
   color: var(--cor-borda);
   background: var(--cor-branco);
   border-color: var(--cor-branco);
 }
 
-/* Botão "Voltar" da outra página */
 .botao-voltar {
   margin-bottom: 40px;
   padding: 10px 20px;
@@ -801,20 +780,18 @@ body {
   filter: none;
 }
 
-/* A seta anda para o lado do destino */
 .botao:is(:hover, :focus-visible) .botao-icone {
   translate: 5px 0;
 }
 
 .botao-claro:is(:hover, :focus-visible) .botao-icone {
-  translate: 0 3px; /* download: o ícone desce */
+  translate: 0 3px;
 }
 
 .botao-voltar:is(:hover, :focus-visible) .botao-icone {
   translate: -5px 0;
 }
 
-/* ---------- Contato ---------- */
 .contato {
   padding-block: 96px 40px;
   align-items: start;
@@ -839,7 +816,6 @@ body {
   box-shadow: var(--sombra);
 }
 
-/* Seta no canto do cartão */
 .contato-card::after {
   content: "";
   flex-shrink: 0;
@@ -854,19 +830,15 @@ body {
   translate: 3px -3px;
 }
 
-/* Ícone redondo, igual ao das redes sociais */
 .contato-icone {
   flex-shrink: 0;
   display: grid;
   place-items: center;
   width: 52px;
   height: 52px;
-  font-size: 22px;
   border: 3px solid var(--cor-borda);
   border-radius: 50%;
-  transition:
-    color 0.3s,
-    background-color 0.3s;
+  transition: background-color 0.3s;
 }
 
 .contato-icone img {
@@ -875,9 +847,7 @@ body {
   transition: filter 0.3s;
 }
 
-/* No hover o círculo fica azul e o ícone vira branco */
 .contato-card:is(:hover, :focus-visible) .contato-icone {
-  color: var(--cor-branco);
   background-color: var(--cor-borda);
 }
 
@@ -906,7 +876,6 @@ body {
   overflow-wrap: anywhere;
 }
 
-/* Currículo */
 .contato-cv {
   position: relative;
   grid-column: 1 / -1;
@@ -932,7 +901,6 @@ body {
   line-height: 1.5;
 }
 
-/* Estrela giratória na quina do bloco */
 .contato-cv::after {
   content: "";
   position: absolute;
@@ -945,7 +913,6 @@ body {
   animation: girar var(--estrela-giro) linear infinite;
 }
 
-/* Rodapé */
 .contato-rodape {
   display: flex;
   flex-wrap: wrap;
@@ -977,7 +944,6 @@ body {
   height: 16px;
 }
 
-/* ---------- Efeito de subir: botões e cartões ---------- */
 .botao,
 .contato-card,
 .projeto {
@@ -1002,7 +968,6 @@ body {
   outline-offset: 4px;
 }
 
-/* ---------- Animações ---------- */
 @keyframes desgrudar {
   from {
     opacity: 0;
@@ -1030,7 +995,6 @@ body {
   }
 }
 
-/* Entrada ao rolar a página (sem suporte, tudo aparece direto) */
 @supports (animation-timeline: view()) {
   .sobre-topo,
   .trilha-titulo,
@@ -1042,7 +1006,6 @@ body {
   }
 }
 
-/* ---------- Telas estreitas: texto embaixo da foto ---------- */
 @media (max-width: 800px) {
   :root {
     --foto-largura: min(var(--tamanho), 58vw, 64vh);
@@ -1054,7 +1017,7 @@ body {
   }
 
   #inicio {
-    padding-top: 120px; /* a navbar não cobre a foto */
+    padding-top: 120px;
   }
 
   .container-principal {
@@ -1063,7 +1026,6 @@ body {
     text-align: center;
   }
 
-  /* reserva a largura da maior frase para a linha não "dançar" */
   .linha-animada {
     min-width: min(28ch, 100%);
     text-align: left;
@@ -1115,7 +1077,6 @@ body {
   }
 }
 
-/* ---------- Quem prefere menos movimento ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,

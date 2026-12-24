@@ -1,0 +1,10 @@
+@media (min-width: 801px) {
+  .pj-topo-notebook {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 32px;
+  }
+}
+
+.pj-topo-notebook .pj-palco::before {
+  width: min(100%, 440px);
+}
