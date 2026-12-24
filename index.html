@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Portfólio de Samuel Bueno, desenvolvedor de software."
+    />
+    <title>Portfólio Samuel Bueno</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body>
+    <main>
+      <!-- ===================== Início ===================== -->
+      <section id="inicio" class="secao">
+        <nav class="nav" aria-label="Navegação principal">
+          <ul class="nav-lista">
+            <li>
+              <a href="#sobre">
+                <img src="assets/icons/user-round.svg" alt="" />
+                Sobre
+              </a>
+            </li>
+
+            <li>
+              <a href="#projetos">
+                <img src="assets/icons/folder-open.svg" alt="" />
+                Projetos
+              </a>
+            </li>
+
+            <li>
+              <a href="#contato">
+                <img src="assets/icons/mail.svg" alt="" />
+                Contato
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Foto à esquerda, texto à direita -->
+        <div class="container-principal">
+          <div class="composicao-foto-perfil">
+            <!-- Linha e estrela cadente -->
+            <img class="contorno" src="assets/icons/contorno.svg" alt="" />
+
+            <div class="estrela">
+              <img src="assets/icons/estrela.svg" alt="" />
+            </div>
+
+            <!-- Blob colorido atrás da foto -->
+            <div class="shadow-blob">
+              <svg
+                id="shadow-reveal"
+                viewBox="0 0 1000 1000"
+                aria-hidden="true"
+              >
+                <g id="shadow-bolhas"></g>
+              </svg>
+            </div>
+
+            <!-- Foto principal com a revelação líquida -->
+            <div class="container">
+              <svg
+                id="reveal"
+                viewBox="0 0 1000 1000"
+                role="img"
+                aria-label="Foto de Samuel Bueno"
+              >
+                <defs>
+                  <!-- Efeito "líquido": stdDeviation maior = bolhas mais fundidas -->
+                  <filter id="goo">
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="20" />
+                    <feColorMatrix
+                      values="
+                        1 0 0 0 0
+                        0 1 0 0 0
+                        0 0 1 0 0
+                        0 0 0 30 -12
+                      "
+                    />
+                  </filter>
+
+                  <mask id="liquido">
+                    <rect width="1000" height="1000" fill="black" />
+                    <g id="bolhas" filter="url(#goo)" fill="white"></g>
+                  </mask>
+                </defs>
+
+                <!-- Foto visível -->
+                <image
+                  class="perfil-image"
+                  href="assets/images/Foto de perfil.webp"
+                  preserveAspectRatio="xMidYMid slice"
+                />
+
+                <!-- Foto revelada pelo cursor -->
+                <image
+                  class="place-holder-image"
+                  href="assets/images/place holder.webp"
+                  preserveAspectRatio="xMidYMid slice"
+                  mask="url(#liquido)"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <div class="conteudo-texto">
+            <h1>Olá, me chamo Samuel Bueno!</h1>
+
+            <h2 class="linha-animada">
+              Eu sou
+              <span class="texto-animado"></span>
+              <span class="cursor" aria-hidden="true">|</span>
+            </h2>
+
+            <p class="descricao-perfil">
+              Apaixonado por tecnologia e desenvolvimento, há 4 anos venho
+              explorando esse universo, aprendendo novas tecnologias e
+              transformando ideias em projetos criativos, funcionais e
+              inovadores.
+            </p>
+
+            <nav class="social-links" aria-label="Redes sociais">
+              <a
+                href="https://github.com/BuenoSamu"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+              >
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/samuel-bueno-35172b328/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+              >
+                <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+              </a>
+            </nav>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Sobre ===================== -->
+      <section id="sobre" class="secao sobre">
+        <div class="secao-conteudo">
+          <header class="sobre-topo">
+            <h2 class="sobre-titulo">Sobre mim</h2>
+
+            <img class="sobre-rabisco" src="assets/icons/rabisco.svg" alt="" />
+
+            <p class="sobre-intro">
+              Conheça um pouco da minha trajetória acadêmica e profissional,
+              passando pela minha formação, experiências de trabalho e
+              conhecimentos adquiridos ao longo da minha jornada.
+            </p>
+          </header>
+
+          <!-- ============ Educação ============ -->
+          <div class="bloco">
+            <h3 class="trilha-titulo">
+              <img src="assets/icons/graduation-cap.svg" alt="" />
+              <span>Educação</span>
+            </h3>
+
+            <ol class="linha-tempo">
+              <li class="linha-item">
+                <h4>Sistemas de Informação</h4>
+
+                <p class="local">PUC-Campinas, Campinas — SP</p>
+
+                <span class="periodo">2026 — Atual</span>
+
+                <p class="detalhe">
+                  Sou estudante de Sistemas de Informação (SI) na PUC-Campinas,
+                  onde desenvolvo conhecimentos na área de tecnologia,
+                  programação e desenvolvimento de sistemas. Durante o curso,
+                  estudo conceitos de lógica de programação, banco de dados,
+                  engenharia de software e infraestrutura de TI. Busco aprimorar
+                  minhas habilidades técnicas e desenvolver soluções
+                  tecnológicas que contribuam para resolver problemas reais.
+                </p>
+
+                <ul class="destaques">
+                  <li>
+                    <strong>Formação Acadêmica:</strong>
+                    Bacharelado em Sistemas de Informação
+                  </li>
+
+                  <li>
+                    <strong>Semestre em andamento:</strong>
+                    3º semestre
+                  </li>
+                </ul>
+              </li>
+
+              <li class="linha-item">
+                <h4>Desenvolvimento de Sistemas</h4>
+
+                <p class="local">ETEC João Belarmino, Amparo — SP</p>
+
+                <span class="periodo">2022 — 2024</span>
+
+                <p class="detalhe">
+                  Fui estudante do curso técnico em Desenvolvimento de Sistemas
+                  na ETEC João Belarmino, onde desenvolvi meus primeiros
+                  conhecimentos na área de tecnologia e programação. Durante o
+                  curso, tive contato com lógica de programação, desenvolvimento
+                  de aplicações, banco de dados e fundamentos da engenharia de
+                  software. Essa experiência foi fundamental para fortalecer meu
+                  interesse pela área de tecnologia e construir minha base para
+                  continuar me desenvolvendo profissionalmente.
+                </p>
+
+                <ul class="destaques">
+                  <li>
+                    <strong>Formação Acadêmica:</strong>
+                    Técnico em Desenvolvimento de Sistemas
+                  </li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+
+          <!-- ============ Experiência ============ -->
+          <div class="bloco">
+            <h3 class="trilha-titulo">
+              <img src="assets/icons/briefcase-business.svg" alt="" />
+              <span>Experiência</span>
+            </h3>
+
+            <div>
+              <!-- Nova empresa: copie um <article> inteiro -->
+              <article class="empresa">
+                <header class="empresa-topo">
+                  <h4 class="empresa-nome">Build Solutions - Soluções em TI</h4>
+
+                  <p>Pedreira, São Paulo, Brasil (remoto)</p>
+
+                  <p>1 ano e 3 meses</p>
+                </header>
+
+                <ol class="linha-tempo">
+                  <li class="linha-item">
+                    <h5>Desenvolvedor de software júnior - FullStack</h5>
+
+                    <span class="periodo">
+                      Maio de 2025 a maio de 2026, tempo integral
+                    </span>
+
+                    <div class="relato">
+                      <p>
+                        Atuei como desenvolvedor full stack na equipe
+                        responsável pelo projeto BS Força de Vendas. No
+                        back-end, desenvolvi e mantive uma API REST em C# que
+                        dava suporte a um aplicativo mobile voltado para
+                        operações comerciais.
+                      </p>
+
+                      <p>
+                        Trabalhei com bancos de dados relacionais em MySQL e
+                        usei o Postman para testar e validar endpoints,
+                        garantindo a integridade e a eficiência da comunicação
+                        entre os sistemas.
+                      </p>
+
+                      <p>
+                        Também participei do front-end de uma landing page para
+                        o projeto Bsfood, com React e Tailwind CSS, criando
+                        interfaces modernas, responsivas e alinhadas à
+                        identidade visual da empresa.
+                      </p>
+                    </div>
+
+                    <ul class="tags">
+                      <li>C#</li>
+                      <li>API REST</li>
+                      <li>SQL</li>
+                      <li>Postman</li>
+                      <li>React</li>
+                      <li>Tailwind CSS</li>
+                      <li>Dispositivos móveis</li>
+                    </ul>
+                  </li>
+
+                  <li class="linha-item">
+                    <h5>Desenvolvedor de software júnior - BackEnd</h5>
+
+                    <span class="periodo">
+                      Março a maio de 2025, tempo integral
+                    </span>
+
+                    <div class="relato">
+                      <p>
+                        Atuei no back-end do projeto BS Força de Vendas,
+                        responsável pelo desenvolvimento de uma API REST em C#
+                        que servia de base para um aplicativo mobile da área
+                        comercial.
+                      </p>
+
+                      <p>
+                        Nesse período, adquiri experiência prática com banco de
+                        dados MySQL e com o Postman para testes e validações das
+                        requisições da API.
+                      </p>
+                    </div>
+
+                    <ul class="tags">
+                      <li>C#</li>
+                      <li>API REST</li>
+                      <li>MySQL</li>
+                      <li>Postman</li>
+                    </ul>
+                  </li>
+                </ol>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Projetos ===================== -->
+      <section id="projetos" class="secao projetos">
+        <div class="secao-conteudo">
+          <header class="sobre-topo">
+            <h2 class="sobre-titulo">Projetos</h2>
+            <img class="sobre-rabisco" src="assets/icons/rabisco.svg" alt="" />
+            <p class="sobre-intro">
+              Conheça alguns dos projetos que desenvolvi ao longo da minha
+              trajetória, explorando diferentes tecnologias, soluções e
+              experiências em desenvolvimento de software. Utilize os filtros
+              para navegar entre projetos de Back-end e Front-end ou clique em
+              "Ver todos os projetos" para explorar outros trabalhos.
+            </p>
+          </header>
+
+          <div class="filtros" role="group" aria-label="Filtrar projetos">
+            <button type="button" data-filtro="todos" aria-pressed="true">
+              Todos
+            </button>
+            <button type="button" data-filtro="back" aria-pressed="false">
+              Back-end
+            </button>
+            <button type="button" data-filtro="front" aria-pressed="false">
+              Front-end
+            </button>
+          </div>
+
+          <ul class="grade-projetos">
+            <!-- Novo projeto: copie um <li>. data-tipo aceita "back", "front" ou "back front".
+           Para usar imagem, troque o <span> da capa por <img src="..." alt="..."> -->
+            <li class="projeto projeto-destaque" data-tipo="back front">
+              <div class="capa capa-clara">
+                <span aria-hidden="true">&lt;Bsfood /&gt;</span>
+                <img
+                  class="capa-preview"
+                  src="assets/images/BsFood SaaS.webp"
+                  alt="Prévia do projeto SaaS Bsfood Subscription Platform"
+                />
+              </div>
+              <img
+                class="selo"
+                src="assets/icons/estrela.svg"
+                alt="Projeto em destaque"
+              />
+              <div class="projeto-corpo">
+                <h3>Bsfood Subscription Platform</h3>
+                <p class="projeto-contexto">Build Solutions</p>
+                <p>
+                  Desenvolvimento de uma plataforma SaaS para apresentação,
+                  contratação e assinatura do BsFood, com interface responsiva,
+                  integração de pagamentos recorrentes via Stripe e comunicação
+                  entre front-end e back-end.
+                </p>
+                <ul class="tags">
+                  <li>Next.js</li>
+                  <li>NestJS</li>
+                  <li>Stripe</li>
+                  <li>TypeScript</li>
+                  <li>MySQL</li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="projeto" data-tipo="back">
+              <div class="capa">
+                <span aria-hidden="true">{ API }</span>
+                <img
+                  class="capa-preview"
+                  src="assets/images/ForcaDeVendas.webp"
+                  alt="Prévia do projeto Força de Vendas - Build Solutions"
+                />
+              </div>
+              <div class="projeto-corpo">
+                <h3>BS Força de Vendas</h3>
+                <p class="projeto-contexto">Build Solutions</p>
+                <p>
+                  Desenvolvimento e manutenção de uma API REST em C# para dar
+                  suporte a um aplicativo mobile voltado a operações comerciais,
+                  utilizando MySQL para persistência de dados e Postman para
+                  testes e validação de endpoints.
+                </p>
+                <ul class="tags">
+                  <li>C#</li>
+                  <li>API REST</li>
+                  <li>MySQL</li>
+                  <li>Postman</li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="projeto" data-tipo="front">
+              <div class="capa capa-escura">
+                <span class="capa-logo" aria-hidden="true">
+                  &lt;Vihva /&gt;
+                </span>
+
+                <img
+                  class="capa-preview capa-preview-logo"
+                  src="assets/images/Vihva Logo.webp"
+                  alt="Logo do Vihva"
+                />
+              </div>
+              <div class="projeto-corpo">
+                <h3>Vihva</h3>
+                <p class="projeto-contexto">
+                  Trabalho de conclusão de curso - ETEC
+                </p>
+                <p>
+                  O Vihva é um aplicativo voltado ao gerenciamento da saúde,
+                  desenvolvido para centralizar ferramentas de acompanhamento e
+                  cuidado em um só lugar.
+                </p>
+                <ul class="tags">
+                  <li>Kotlin</li>
+                  <li>Firebase</li>
+                </ul>
+                <a
+                  class="projeto-link"
+                  href="https://github.com/Pedrolbtb/Vihva-app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ver o repositório no GitHub</a
+                >
+              </div>
+            </li>
+
+            <li class="projeto projeto-destaque" data-tipo="front">
+              <div class="capa">
+                <span class="capa-logo" aria-hidden="true">
+                  &lt;Vihva - Medical Center /&gt;
+                </span>
+                <img
+                  class="capa-preview capa-preview-logo"
+                  src="assets/images/Vihva Medical Center.webp"
+                  alt="Logo do Vihva Medical Center"
+                />
+              </div>
+              <img
+                class="selo"
+                src="assets/icons/estrela.svg"
+                alt="Projeto em destaque"
+              />
+              <div class="projeto-corpo">
+                <h3>Vihva - Medical Center</h3>
+                <p class="projeto-contexto">
+                  Trabalho de conclusão de curso - ETEC
+                </p>
+                <p>
+                  O Vihva Medical Center é uma plataforma desenvolvida para
+                  auxiliar médicos no acompanhamento de pacientes com doenças
+                  crônicas. Integrado ao aplicativo Android Vihva, permite
+                  monitorar a evolução da saúde dos pacientes, facilitando o
+                  acesso a informações importantes e contribuindo para um
+                  atendimento mais personalizado, contínuo e eficiente
+                </p>
+                <ul class="tags">
+                  <li>TypeScript</li>
+                  <li>React</li>
+                  <li>Firebase</li>
+                </ul>
+                <a
+                  class="projeto-link"
+                  href="https://github.com/BuenoSamu/Vihva_Medical_Center"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ver o repositório no GitHub</a
+                >
+              </div>
+            </li>
+          </ul>
+          <div class="projetos-rodape">
+            <a class="botao" href="projects.html">
+              Ver todos os projetos
+              <img
+                class="botao-icone"
+                src="assets/icons/arrow-right.svg"
+                alt=""
+              />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Contato ===================== -->
+      <section id="contato" class="secao contato">
+        <div class="secao-conteudo">
+          <header class="sobre-topo">
+            <h2 class="sobre-titulo">Contato</h2>
+            <img class="sobre-rabisco" src="assets/icons/rabisco.svg" alt="" />
+            <p class="sobre-intro">
+              Gostou do que viu? Vamos conversar sobre oportunidades, projetos
+              ou qualquer ideia. Escolha o canal que for melhor para você.
+            </p>
+          </header>
+
+          <div class="contato-grade">
+            <!-- Novo canal: copie um <a class="contato-card"> inteiro -->
+            <a class="contato-card" href="mailto:samuelbueno467@gmail.com">
+              <span class="contato-icone" aria-hidden="true">
+                <img src="assets/icons/mail.svg" alt="" />
+              </span>
+              <span class="contato-texto">
+                <span class="contato-rotulo">E-mail</span>
+                <span class="contato-valor">samuelbueno467@gmail.com</span>
+              </span>
+            </a>
+
+            <a class="contato-card" href="tel:+5519989769783">
+              <span class="contato-icone" aria-hidden="true">
+                <img src="assets/icons/phone.svg" alt="" />
+              </span>
+              <span class="contato-texto">
+                <span class="contato-rotulo">Celular</span>
+                <span class="contato-valor">(19) 98976-9783</span>
+              </span>
+            </a>
+
+            <a
+              class="contato-card"
+              href="https://www.linkedin.com/in/samuel-bueno-35172b328/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="contato-icone" aria-hidden="true">
+                <i class="fa-brands fa-linkedin"></i>
+              </span>
+              <span class="contato-texto">
+                <span class="contato-rotulo">LinkedIn</span>
+                <span class="contato-valor">in/samuel-bueno-35172b328</span>
+              </span>
+            </a>
+
+            <a
+              class="contato-card"
+              href="https://github.com/BuenoSamu"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="contato-icone" aria-hidden="true">
+                <i class="fa-brands fa-github"></i>
+              </span>
+              <span class="contato-texto">
+                <span class="contato-rotulo">GitHub</span>
+                <span class="contato-valor">github.com/BuenoSamu</span>
+              </span>
+            </a>
+
+            <!-- Currículo -->
+            <div class="contato-cv">
+              <div>
+                <h3>Currículo</h3>
+                <p>Prefere ler tudo com calma? Baixe meu currículo em PDF.</p>
+              </div>
+              <a
+                class="botao botao-claro"
+                href="assets/documents/CURRÍCULO - SAMUEL BUENO DA SILVA.pdf"
+                download="Curriculo Samuel Bueno.pdf"
+              >
+                Baixar currículo
+                <img
+                  class="botao-icone"
+                  src="assets/icons/download.svg"
+                  alt=""
+                />
+              </a>
+            </div>
+          </div>
+
+          <footer class="contato-rodape">
+            <p>© 2026 Samuel Bueno</p>
+            <a href="#inicio">
+              Voltar ao topo
+              <img src="assets/icons/arrow-up.svg" alt="" />
+            </a>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/dados-projetos.js"></script>
+    <script src="js/cards.js"></script>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smartphone 3D</title>
+    <link rel="stylesheet" href="css/phone.css" />
+    <style>
+      body {
+        margin: 0;
+      }
+      #my-phone {
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="my-phone"></div>
+
+    <script src="js/phone.js"></script>
+    <script>
+      createPhone("#my-phone", {
+        screenImage: "assets/images/Vihva Logo.webp",
+        fit: "contain", // mostra o logo inteiro
+        width: 300,
+        height: 600,
+        depth: 34,
+        rotationIntensity: 20,
+        animationSpeed: 1,
+        floatIntensity: 8,
+      });
+    </script>
+  </body>
+</html>

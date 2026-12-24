@@ -1,0 +1,238 @@
+/* Página de projeto: usa as cores e os cards do styles.css */
+.pj {
+  width: min(1040px, 100% - 40px);
+  margin-inline: auto;
+  padding-block: 32px 64px;
+  line-height: 1.7;
+}
+
+.pj a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+.pj .pj-voltar {
+  display: inline-block;
+  margin-bottom: 56px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pj .pj-voltar:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+.pj h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.15;
+}
+
+/* ---------- Topo: texto à esquerda, celular à direita ---------- */
+.pj-topo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 48px;
+}
+
+.pj-rabisco {
+  display: block;
+  width: 180px;
+  margin-top: 8px;
+}
+
+.pj-contexto {
+  margin-top: 12px;
+  font-weight: 700;
+  opacity: 0.75;
+}
+
+.pj-resumo {
+  max-width: 62ch;
+  margin-top: 16px;
+  font-size: 1.2rem;
+}
+
+.pj-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 28px;
+  font-weight: 700;
+}
+
+.pj .pj-links a.botao {
+  color: var(--cor-branco);
+}
+
+/* círculo atrás do celular e estrela giratória */
+.pj-palco {
+  position: relative;
+  isolation: isolate;
+}
+
+.pj-palco::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 50% auto auto 50%;
+  width: min(100%, 400px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--cor-shadow) 28%, var(--cor-fundo));
+}
+
+.pj-palco::after {
+  content: "";
+  position: absolute;
+  top: 4%;
+  right: 8%;
+  width: 44px;
+  aspect-ratio: 1;
+  background: var(--estrela-url) center / contain no-repeat;
+  animation: girar var(--estrela-giro) linear infinite;
+}
+
+/* ---------- Ficha técnica ---------- */
+.pj-ficha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 24px;
+  margin-top: 48px;
+}
+
+/* Cartões individuais */
+.pj-ficha-item {
+  min-width: 160px;
+  padding: 16px 24px;
+  background: var(--cor-branco);
+  border: var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.pj-ficha dt {
+  font-size: 0.85rem;
+  opacity: 0.65;
+}
+
+.pj-ficha dd {
+  font-weight: 600;
+}
+
+/* Agrupador sem aparência de cartão */
+.pj-tipo-github {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Botão GitHub */
+.pj .pj-ficha .pj-github {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 24px;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--cor-branco) !important;
+}
+
+/* Ícone branco do GitHub */
+.pj-github-icone {
+  display: block;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  fill: var(--cor-branco);
+}
+
+/* ---------- Seções: título, risco e texto, um embaixo do outro ---------- */
+.pj-secao,
+.pj-outros {
+  padding-block: 40px;
+}
+
+.pj-secao {
+  border-bottom: 1px solid color-mix(in srgb, var(--cor-borda) 25%, transparent);
+}
+
+.pj h2 {
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.pj h2::after {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 4px;
+  margin-block: 10px 20px;
+  border-radius: 4px;
+  background: var(--cor-shadow);
+}
+
+.pj-secao > div {
+  max-width: 72ch;
+}
+
+.pj-secao p + p {
+  margin-top: 16px;
+}
+
+.pj-secao ul:not(.tags) {
+  padding-left: 20px;
+}
+
+.pj-secao li::marker {
+  color: var(--cor-shadow);
+}
+
+.pj-secao .tags {
+  margin-top: 0;
+}
+
+.pj-rascunho {
+  opacity: 0.55;
+  font-style: italic;
+}
+
+.pj-secao > .pj-galeria {
+  display: grid;
+  gap: 16px;
+  max-width: none;
+}
+
+.pj-galeria img {
+  width: 100%;
+  border-radius: var(--raio);
+}
+
+/* ---------- Outros projetos: dois cards ---------- */
+.pj-outros .grade-projetos {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+}
+
+@media (max-width: 800px) {
+  .pj-topo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 700px) {
+  .pj-outros .grade-projetos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

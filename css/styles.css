@@ -1,0 +1,1125 @@
+/* =========================================================
+   PAINEL DE CONTROLE
+   Para mudar o visual, altere apenas os valores deste bloco.
+   ========================================================= */
+:root {
+  /* Cores base */
+  --cor-branco: #ffffff;
+  --cor-borda: #3b6085;
+  --cor-fundo: #fff7ef;
+  --cor-shadow: #65a9c9;
+
+  /* Estilo flat: borda, cantos e sombra dura de cartões e botões */
+  --borda: 2px solid var(--cor-borda); /* para remover: none */
+  --raio: 14px;
+  --sombra: 4px 4px 0 var(--cor-shadow);
+  --sombra-hover: 7px 7px 0 var(--cor-shadow);
+
+  /* Container principal */
+  --container-largura: 1200px;
+  --container-espaco: 32px; /* respiro interno */
+  --distancia-foto-texto: clamp(32px, 5vw, 100px);
+
+  /* Conjunto da foto */
+  --tamanho: 430px; /* tamanho máximo: blob, linha e estrela acompanham */
+  --foto-largura: min(var(--tamanho), 35vw, 64vh);
+  --composicao-foto-perfil-x: 7%; /* + vai para a direita */
+  --composicao-foto-perfil-y: -2%; /* + vai para baixo */
+
+  /* Foto */
+  --moldura-espessura: clamp(3px, 1.6vw, 3.5px);
+  --moldura-cor: var(--cor-branco);
+
+  /* Blob colorido */
+  --blob-x: -20%;
+  --blob-y: 10%;
+  --blob-preenchimento: linear-gradient(
+    215deg,
+    var(--cor-shadow) 5%,
+    var(--cor-borda) 75%
+  );
+  --blob-rastro-cor: var(--cor-fundo); /* bolhas do cursor sobre o blob */
+  --blob-rastro-opacidade: 0.28;
+
+  /* Estrela: números sem "%", em % do tamanho do conjunto.
+     Cores da estrela e da linha ficam nos arquivos em assets/icons. */
+  --estrela-url: url("../assets/icons/estrela.svg");
+  --estrela-tamanho: 20;
+  --estrela-topo: 10;
+  --estrela-direita: -3;
+  --estrela-giro: 10s; /* tempo de uma volta: menor = mais rápido */
+
+  /* Animação de entrada */
+  --suave: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- Base ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Rolagem suave sem JS; com JS, a rolagem animada fica no main.js */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  background: var(--cor-fundo);
+  color: var(--cor-borda);
+  font-family: system-ui, sans-serif;
+}
+
+/* ---------- Seções da página ---------- */
+.secao {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding-block: 16px;
+}
+
+.secao:focus {
+  outline: none; /* foco passado pelo JS ao chegar na seção */
+}
+
+/* Largura padrão do conteúdo de qualquer seção */
+.container-principal,
+.secao-conteudo {
+  width: min(var(--container-largura), 100% - 32px);
+}
+
+/* ---------- Início: foto à esquerda, texto à direita ---------- */
+.container-principal {
+  padding: var(--container-espaco);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--distancia-foto-texto);
+}
+
+.composicao-foto-perfil {
+  width: var(--foto-largura);
+  aspect-ratio: 1;
+  position: relative;
+  isolation: isolate;
+  translate: var(--composicao-foto-perfil-x) var(--composicao-foto-perfil-y);
+  margin: calc(var(--foto-largura) * 0.1) calc(var(--foto-largura) * 0.13);
+}
+
+/* Todos os SVGs principais ocupam o elemento pai */
+#reveal,
+#shadow-reveal,
+.perfil-image,
+.place-holder-image {
+  width: 100%;
+  height: 100%;
+}
+
+#reveal,
+#shadow-reveal {
+  display: block;
+}
+
+/* ---------- Camada 0: linha da estrela cadente ---------- */
+.contorno {
+  position: absolute;
+  /* 120% e -10%: folga do viewBox para a curva não ser cortada */
+  width: 120%;
+  height: 120%;
+  left: -10%;
+  top: -10%;
+  z-index: 0;
+  pointer-events: none;
+  animation: aparecer 1.2s 0.5s ease backwards;
+}
+
+/* ---------- Camada 1: blob colorido ---------- */
+.shadow-blob {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: var(--blob-x);
+  top: var(--blob-y);
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--blob-preenchimento);
+  pointer-events: auto;
+  transition: border-radius 0.15s ease;
+  will-change: border-radius;
+  animation: desgrudar 1.3s 0.15s var(--suave) backwards;
+}
+
+#shadow-bolhas {
+  fill: var(--blob-rastro-cor);
+  filter: url(#goo);
+  opacity: var(--blob-rastro-opacidade);
+}
+
+/* ---------- Camada 2: foto ---------- */
+.container {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  background: var(--cor-branco);
+  border: var(--moldura-espessura) solid var(--moldura-cor);
+  border-radius: 50%;
+}
+
+/* Brilho interno que dá volume à foto */
+.container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: inset 0 -30px 60px -30px
+    color-mix(in srgb, var(--cor-borda) 70%, transparent);
+}
+
+#reveal {
+  touch-action: none;
+  border-radius: 50%;
+}
+
+/* ---------- Camada 3: estrela ---------- */
+.estrela {
+  position: absolute;
+  z-index: 3;
+  aspect-ratio: 1;
+  pointer-events: none;
+  width: calc(var(--estrela-tamanho) * 1%);
+  top: calc(var(--estrela-topo) * 1%);
+  right: calc(var(--estrela-direita) * 1%);
+}
+
+.estrela img {
+  display: block;
+  width: 120%;
+  margin: -10%;
+  animation: girar var(--estrela-giro) linear infinite;
+}
+
+/* ---------- Texto ---------- */
+.conteudo-texto {
+  min-width: 0;
+  line-height: 1.6;
+}
+
+.conteudo-texto h1,
+.conteudo-texto h2 {
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+/* Título principal: maior destaque */
+.conteudo-texto h1 {
+  margin-bottom: 8px;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* Linha animada: menor e separada */
+.conteudo-texto h2 {
+  margin-bottom: 16px;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-weight: 500;
+}
+
+.texto-animado {
+  color: var(--cor-shadow);
+}
+
+.descricao-perfil {
+  font-size: 1.25rem;
+}
+
+/* ---------- Redes sociais ---------- */
+.social-links {
+  display: flex;
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.social-links a {
+  position: relative; /* âncora do rótulo */
+  display: grid;
+  place-items: center;
+  width: 55px;
+  height: 55px;
+  color: var(--cor-borda);
+  font-size: 22px;
+  text-decoration: none;
+  border: 3px solid var(--cor-borda);
+  border-radius: 50%;
+  transition:
+    color 0.3s,
+    background-color 0.3s,
+    transform 0.3s;
+}
+
+/* Rótulo com o nome da plataforma (lido do aria-label) */
+.social-links a::after {
+  content: attr(aria-label);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  translate: -50% -6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.2s,
+    translate 0.2s,
+    visibility 0.2s;
+}
+
+/* Mouse em cima ou foco pelo teclado */
+.social-links a:is(:hover, :focus-visible) {
+  color: var(--cor-branco);
+  background-color: var(--cor-borda);
+  transform: translateY(-5px);
+}
+
+.social-links a:is(:hover, :focus-visible)::after {
+  color: var(--cor-borda);
+}
+
+.social-links a:is(:hover, :focus-visible)::after {
+  opacity: 1;
+  visibility: visible;
+  translate: -50% 0;
+}
+
+/* Efeito ao clicar */
+.social-links a:active {
+  transform: translateY(-2px) scale(0.95);
+}
+
+/* ---------- Navbar ---------- */
+#inicio {
+  position: relative;
+}
+
+.nav {
+  --nav-topo: 20px;
+  --nav-direita: 24px;
+
+  position: absolute;
+  top: var(--nav-topo);
+  right: var(--nav-direita);
+  z-index: 10;
+  width: max-content;
+  max-width: calc(100% - 2 * var(--nav-direita));
+}
+
+.nav-lista {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 6px;
+  list-style: none;
+  background: var(--cor-fundo);
+  border: var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.nav-lista a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  color: var(--cor-borda);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 8px;
+  transition:
+    color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.nav-lista img {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  object-fit: contain;
+  transition:
+    transform 0.25s ease,
+    filter 0.25s ease;
+}
+
+.nav-lista a:is(:hover, :focus-visible) {
+  color: var(--cor-branco);
+  background: var(--cor-borda);
+  transform: translateY(-2px);
+}
+
+.nav-lista a:is(:hover, :focus-visible) img {
+  transform: scale(1.15);
+  filter: brightness(0) invert(1);
+}
+
+.nav-lista a:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* ---------- Sobre mim ---------- */
+.sobre {
+  --marco-tamanho: 32px;
+  --marco-espaco: 20px;
+  padding-block: 96px 80px;
+  align-items: start;
+}
+
+/* Cabeçalho comum a Sobre, Projetos e Contato */
+.sobre-topo {
+  margin-bottom: 72px;
+}
+
+.sobre-titulo {
+  font-size: clamp(2.75rem, 8vw, 5rem);
+  line-height: 1;
+}
+
+.sobre-rabisco {
+  display: block;
+  width: min(260px, 70%);
+  margin-top: 12px;
+}
+
+.sobre-intro {
+  max-width: 58ch;
+  margin-top: 20px;
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+/* Cada bloco: rótulo à esquerda, texto à direita */
+.bloco {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  padding-block: 48px;
+  border-top: var(--borda);
+}
+
+.trilha-titulo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: start;
+  align-self: start;
+  padding: 10px 20px;
+  font-size: 1.15rem;
+  color: var(--cor-branco);
+  background: var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.trilha-titulo img {
+  display: block;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  filter: brightness(0) invert(1);
+}
+
+/* Linha do tempo: tracejado azul ligando as estrelas */
+.linha-tempo {
+  position: relative;
+  display: grid;
+  gap: 40px;
+  padding-left: calc(var(--marco-tamanho) + var(--marco-espaco));
+  list-style: none;
+}
+
+.linha-tempo::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: calc(var(--marco-tamanho) / 2 - 1.5px);
+  border-left: 3px dashed var(--cor-shadow);
+}
+
+.linha-item {
+  position: relative;
+}
+
+/* Estrela giratória que marca cada item (o fundo esconde o tracejado) */
+.linha-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(-1 * (var(--marco-tamanho) + var(--marco-espaco)));
+  width: var(--marco-tamanho);
+  height: var(--marco-tamanho);
+  background: var(--estrela-url) center / 85% no-repeat var(--cor-fundo);
+  border-radius: 50%;
+  animation: girar var(--estrela-giro) linear infinite;
+  transition: scale 0.3s var(--suave);
+}
+
+.linha-item:hover::before {
+  scale: 1.25;
+}
+
+.linha-item h4 {
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  line-height: 1.25;
+}
+
+.linha-item h5 {
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.local {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--cor-shadow);
+}
+
+.periodo {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.95rem;
+  opacity: 0.75;
+}
+
+.detalhe {
+  max-width: 68ch;
+  margin-top: 12px;
+  line-height: 1.7;
+}
+
+.destaques {
+  margin-top: 12px;
+  padding-left: 20px;
+  line-height: 1.8;
+}
+
+.destaques li::marker {
+  color: var(--cor-shadow);
+}
+
+.empresa + .empresa {
+  margin-top: 64px;
+}
+
+.empresa-nome {
+  margin-bottom: 10px;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+
+.empresa .linha-tempo {
+  gap: 24px;
+}
+
+/* Texto longo em um cartão flat com sombra dura */
+.relato {
+  max-width: 72ch;
+  margin-top: 32px;
+  padding: 28px 32px;
+  line-height: 1.75;
+  background: var(--cor-branco);
+  border: var(--borda);
+  border-radius: var(--raio);
+  box-shadow: 6px 6px 0 var(--cor-shadow);
+}
+
+.relato p + p {
+  margin-top: 16px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+  list-style: none;
+}
+
+.tags li {
+  padding: 4px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: var(--borda);
+  border-radius: 999px;
+}
+
+/* ---------- Projetos ---------- */
+.projetos {
+  align-items: start;
+  cursor: pointer;
+  padding-block: 96px 80px;
+}
+
+.projetos .sobre-topo {
+  margin-bottom: 40px;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.filtros button {
+  padding: 10px 20px;
+  font:
+    600 1rem system-ui,
+    sans-serif;
+  color: var(--cor-borda);
+  background: var(--cor-branco);
+  border: var(--borda);
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    translate 0.2s,
+    box-shadow 0.2s;
+}
+
+.filtros button:hover {
+  translate: 0 -2px;
+}
+
+.filtros button[aria-pressed="true"] {
+  color: var(--cor-branco);
+  background: var(--cor-borda);
+  box-shadow: var(--sombra);
+}
+
+.grade-projetos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 32px;
+  list-style: none;
+}
+
+.projeto {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--cor-branco);
+  border: var(--borda);
+  border-radius: var(--raio);
+  box-shadow: 6px 6px 0 var(--cor-shadow);
+}
+
+.projeto[hidden] {
+  display: none;
+}
+
+.projeto:is(:hover, :focus-within) {
+  translate: -4px -4px;
+  box-shadow: 10px 10px 0 var(--cor-shadow);
+}
+
+/* Capa em formato de janela de navegador */
+.capa {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: var(--borda);
+  border-radius: 12px 12px 0 0;
+  background: var(--cor-shadow);
+  color: var(--cor-branco);
+  font:
+    700 2rem ui-monospace,
+    monospace;
+}
+
+.capa::before {
+  content: "● ● ●";
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  font-size: 0.8rem;
+}
+
+.capa img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.capa-clara {
+  background: var(--cor-fundo);
+  color: var(--cor-borda);
+}
+
+.capa-escura {
+  background: var(--cor-borda);
+}
+
+/* Logo ou nome inicial: some no hover, dando lugar à prévia */
+.capa-logo,
+.capa .capa-preview {
+  transition: opacity 0.3s ease;
+}
+
+.capa .capa-preview {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+/* Imagem de logo: preserva as proporções e não corta */
+.capa .capa-preview-logo {
+  object-fit: contain;
+  padding: 12px;
+  transform: scale(1.15);
+}
+
+.projeto:hover .capa-logo {
+  opacity: 0;
+}
+
+.projeto:hover .capa-preview {
+  opacity: 1;
+}
+
+/* Estrela como selo do destaque */
+.selo {
+  position: absolute;
+  top: -24px;
+  right: -18px;
+  width: 58px;
+  animation: girar var(--estrela-giro) linear infinite;
+}
+
+.projeto-corpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 22px;
+  line-height: 1.6;
+}
+
+.projeto h3 {
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.projeto-contexto {
+  margin-bottom: 12px;
+  font-weight: 700;
+  opacity: 0.75;
+}
+
+.projeto .tags {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.projeto-link {
+  margin-top: 18px;
+  padding-top: 14px;
+  color: inherit;
+  font-weight: 700;
+  border-top: 3px dashed var(--cor-shadow);
+}
+
+/* No computador o destaque ocupa duas colunas */
+@media (min-width: 1000px) {
+  .projeto-destaque {
+    grid-column: span 2;
+  }
+
+  .projeto-destaque .capa {
+    aspect-ratio: 32 / 9;
+  }
+}
+
+/* ---------- Botões ---------- */
+.projetos-rodape {
+  display: flex;
+  justify-content: center;
+  margin-top: 56px;
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 26px;
+  color: var(--cor-branco);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--cor-borda);
+  border: var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+/* Ícone branco por padrão (botão azul) */
+.botao-icone {
+  width: 20px;
+  height: 20px;
+  filter: brightness(0) invert(1);
+  transition: translate 0.25s var(--suave);
+}
+
+/* Botão claro, para fundos escuros (ex.: Baixar currículo) */
+.botao-claro {
+  color: var(--cor-borda);
+  background: var(--cor-branco);
+  border-color: var(--cor-branco);
+}
+
+/* Botão "Voltar" da outra página */
+.botao-voltar {
+  margin-bottom: 40px;
+  padding: 10px 20px;
+  color: var(--cor-borda);
+  font-size: 0.95rem;
+  background: var(--cor-branco);
+}
+
+.botao-claro .botao-icone,
+.botao-voltar .botao-icone {
+  filter: none;
+}
+
+/* A seta anda para o lado do destino */
+.botao:is(:hover, :focus-visible) .botao-icone {
+  translate: 5px 0;
+}
+
+.botao-claro:is(:hover, :focus-visible) .botao-icone {
+  translate: 0 3px; /* download: o ícone desce */
+}
+
+.botao-voltar:is(:hover, :focus-visible) .botao-icone {
+  translate: -5px 0;
+}
+
+/* ---------- Contato ---------- */
+.contato {
+  padding-block: 96px 40px;
+  align-items: start;
+}
+
+.contato-grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.contato-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 24px;
+  color: var(--cor-borda);
+  text-decoration: none;
+  background: var(--cor-branco);
+  border: var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+/* Seta no canto do cartão */
+.contato-card::after {
+  content: "";
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  background: url("../assets/icons/arrow-up-right.svg") center / contain
+    no-repeat;
+  transition: translate 0.25s var(--suave);
+}
+
+.contato-card:is(:hover, :focus-visible)::after {
+  translate: 3px -3px;
+}
+
+/* Ícone redondo, igual ao das redes sociais */
+.contato-icone {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  font-size: 22px;
+  border: 3px solid var(--cor-borda);
+  border-radius: 50%;
+  transition:
+    color 0.3s,
+    background-color 0.3s;
+}
+
+.contato-icone img {
+  width: 22px;
+  height: 22px;
+  transition: filter 0.3s;
+}
+
+/* No hover o círculo fica azul e o ícone vira branco */
+.contato-card:is(:hover, :focus-visible) .contato-icone {
+  color: var(--cor-branco);
+  background-color: var(--cor-borda);
+}
+
+.contato-card:is(:hover, :focus-visible) .contato-icone img {
+  filter: brightness(0) invert(1);
+}
+
+.contato-texto {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.contato-rotulo {
+  color: color-mix(in srgb, var(--cor-borda) 70%, var(--cor-branco));
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.contato-valor {
+  font-size: 1.1rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* Currículo */
+.contato-cv {
+  position: relative;
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  margin-top: 8px;
+  padding: 28px 32px;
+  color: var(--cor-branco);
+  background: var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.contato-cv h3 {
+  font-size: 1.5rem;
+}
+
+.contato-cv p {
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+/* Estrela giratória na quina do bloco */
+.contato-cv::after {
+  content: "";
+  position: absolute;
+  top: -22px;
+  right: 28px;
+  width: 44px;
+  aspect-ratio: 1;
+  background: var(--estrela-url) center / 34px no-repeat var(--cor-fundo);
+  border-radius: 50%;
+  animation: girar var(--estrela-giro) linear infinite;
+}
+
+/* Rodapé */
+.contato-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 64px;
+  padding-top: 24px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-top: 3px dashed var(--cor-shadow);
+}
+
+.contato-rodape a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--cor-borda);
+  text-decoration: none;
+}
+
+.contato-rodape a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.contato-rodape img {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- Efeito de subir: botões e cartões ---------- */
+.botao,
+.contato-card,
+.projeto {
+  transition:
+    translate 0.25s var(--suave),
+    box-shadow 0.25s var(--suave);
+}
+
+.botao:is(:hover, :focus-visible),
+.contato-card:is(:hover, :focus-visible) {
+  translate: -3px -3px;
+  box-shadow: var(--sombra-hover);
+}
+
+.botao:active {
+  translate: 2px 2px;
+  box-shadow: 2px 2px 0 var(--cor-shadow);
+}
+
+:is(.filtros button, .projeto-link, .botao, .contato-card):focus-visible {
+  outline: 3px solid var(--cor-shadow);
+  outline-offset: 4px;
+}
+
+/* ---------- Animações ---------- */
+@keyframes desgrudar {
+  from {
+    opacity: 0;
+    translate: 20% -10%;
+    scale: 0.85;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes girar {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+  }
+}
+
+/* Entrada ao rolar a página (sem suporte, tudo aparece direto) */
+@supports (animation-timeline: view()) {
+  .sobre-topo,
+  .trilha-titulo,
+  .linha-item,
+  .contato-grade > * {
+    animation: subir linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 50%;
+  }
+}
+
+/* ---------- Telas estreitas: texto embaixo da foto ---------- */
+@media (max-width: 800px) {
+  :root {
+    --foto-largura: min(var(--tamanho), 58vw, 64vh);
+  }
+
+  .nav {
+    --nav-topo: 12px;
+    --nav-direita: 12px;
+  }
+
+  #inicio {
+    padding-top: 120px; /* a navbar não cobre a foto */
+  }
+
+  .container-principal {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  /* reserva a largura da maior frase para a linha não "dançar" */
+  .linha-animada {
+    min-width: min(28ch, 100%);
+    text-align: left;
+  }
+
+  .social-links {
+    justify-content: center;
+  }
+
+  .sobre {
+    padding-block: 72px 56px;
+  }
+
+  .sobre-topo {
+    margin-bottom: 48px;
+  }
+
+  .bloco {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 36px;
+  }
+
+  .relato {
+    padding: 20px;
+  }
+
+  .projetos-rodape {
+    margin-top: 40px;
+  }
+
+  .contato {
+    padding-block: 72px 32px;
+  }
+
+  .contato-grade {
+    grid-template-columns: 1fr;
+  }
+
+  .contato-card {
+    padding: 16px 18px;
+  }
+
+  .contato-cv {
+    padding: 28px 22px 24px;
+  }
+
+  .contato-rodape {
+    margin-top: 48px;
+  }
+}
+
+/* ---------- Quem prefere menos movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+  }
+}
