@@ -28,7 +28,7 @@ const PROJETOS = {
       "Contratação e assinatura",
       "Pagamentos recorrentes com Stripe",
     ],
-    tags: ["Next.js", "NestJS", "Stripe", "TypeScript", "MySQL"],
+    tags: ["Next.js", "NestJS", "Stripe", "TypeScript", "MySQL", "Desktop"],
     tela: "assets/images/BsFood SaaS Icon.webp",
   },
 
@@ -40,6 +40,7 @@ const PROJETOS = {
       texto:
         "Desenvolvimento e manutenção de uma API REST em C# para dar suporte a um aplicativo mobile voltado a operações comerciais, utilizando MySQL para persistência de dados e Postman para testes e validação de endpoints.",
     },
+    notebook: "assets/images/ForcaDeVendas.webp",
     capa: {
       texto: "{ API }",
       imagem: "assets/images/ForcaDeVendas.webp",
@@ -55,7 +56,7 @@ const PROJETOS = {
       "Projeto desenvolvido durante minha atuação na Build Solutions, dando suporte aos recursos e às operações de um aplicativo mobile de força de vendas.",
     resumo:
       "API REST desenvolvida em C# para atender à comunicação entre o aplicativo mobile de força de vendas e sua estrutura de back-end. O trabalho envolveu o desenvolvimento e a manutenção dos endpoints responsáveis por disponibilizar os dados e apoiar as operações realizadas pelo aplicativo, utilizando MySQL para persistência das informações. Também utilizei o Postman para realizar requisições, testar respostas e validar o comportamento dos endpoints durante o desenvolvimento e a manutenção da API.",
-    tags: ["C#", "API REST", "MySQL", "Postman"],
+    tags: ["C#", "API REST", "MySQL", "Postman", "Desktop"],
     tela: "assets/images/ForcaDeVendas Icon.webp",
   },
 
@@ -80,7 +81,7 @@ const PROJETOS = {
     sobre: [
       "Desenvolvido para centralizar ferramentas de acompanhamento e cuidado em um só lugar.",
     ],
-    tags: ["Kotlin", "Firebase"],
+    tags: ["Kotlin", "Firebase", "Mobile"],
     tela: "assets/images/Vihva Logo.webp",
     fundoTela: "#3b6085",
     repositorio: "https://github.com/Pedrolbtb/Vihva-app",
@@ -114,7 +115,7 @@ const PROJETOS = {
       "Monitoramento da evolução da saúde",
       "Integração com o app Vihva",
     ],
-    tags: ["TypeScript", "React", "Firebase"],
+    tags: ["TypeScript", "React", "Firebase", "Desktop"],
     tela: "assets/images/Vihva Medical Center.webp",
     fundoTela: "#65a9c9",
     repositorio: "https://github.com/BuenoSamu/Vihva_Medical_Center",
@@ -141,7 +142,7 @@ const PROJETOS = {
     sobre: [
       "Com uma interface intuitiva, o aplicativo reúne ferramentas para simplificar o controle dos percursos, garantindo praticidade na rotina dos usuários.",
     ],
-    tags: ["Kotlin", "Firebase"],
+    tags: ["Kotlin", "Firebase", "Mobile"],
     tela: "assets/images/Vihva Watch.webp",
     repositorio: "https://github.com/Pedrolbtb/Vihva-Watch",
   },
@@ -171,7 +172,7 @@ const PROJETOS = {
       "Registro de pacientes",
       "Organização e consulta de informações",
     ],
-    tags: ["JavaScript"],
+    tags: ["JavaScript", "Desktop"],
     tela: "assets/icons/logo-vihva-fiel.svg",
     repositorio:
       "https://github.com/BuenoSamu/Sistema-de-Atendimentos-de-Pronto-Socorro-Back-End",
@@ -204,7 +205,7 @@ const PROJETOS = {
       "Cadastro de pacientes",
       "Etapas de triagem e consulta",
     ],
-    tags: ["HTML", "CSS", "JavaScript"],
+    tags: ["HTML", "CSS", "JavaScript", "Desktop"],
     tela: "assets/icons/logo-vihva-fiel.svg",
     repositorio:
       "https://github.com/luizavidalleao/Sistema-de-Atendimentos-de-Pronto-Socorro-Front-End",
@@ -213,6 +214,7 @@ const PROJETOS = {
   "smart-news": {
     lista: ["estudo"],
     filtro: "back front",
+    destaque: true,
     cartao: {
       contexto: "Tecnologias em TI",
       texto:
@@ -237,7 +239,7 @@ const PROJETOS = {
       "Busca de notícias relacionadas",
       "Resumos objetivos",
     ],
-    tags: ["React", "Firebase", "N8N", "Gemini", "GNews.io"],
+    tags: ["React", "Firebase", "N8N", "Gemini", "GNews.io", "Desktop"],
     tela: "assets/icons/SmartNewsTextLogoWhite.svg",
     fundoTela: "#3b6085",
     repositorio: "https://github.com/Vetor07/Tecnologias-em-TI-grupo11",

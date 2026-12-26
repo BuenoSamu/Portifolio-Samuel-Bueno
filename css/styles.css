@@ -8,31 +8,35 @@
   --raio: 14px;
   --sombra: 4px 4px 0 var(--cor-shadow);
   --sombra-hover: 7px 7px 0 var(--cor-shadow);
+
   --container-largura: 1200px;
   --container-espaco: 32px;
   --distancia-foto-texto: clamp(32px, 5vw, 100px);
+
   --tamanho: 430px;
   --foto-largura: min(var(--tamanho), 35vw, 64vh);
   --composicao-foto-perfil-x: 7%;
   --composicao-foto-perfil-y: -2%;
+
   --moldura-espessura: clamp(3px, 1.6vw, 3.5px);
   --moldura-cor: var(--cor-branco);
+
   --blob-x: -20%;
   --blob-y: 10%;
-
   --blob-preenchimento: linear-gradient(
     215deg,
     var(--cor-shadow) 5%,
     var(--cor-borda) 75%
   );
-
   --blob-rastro-cor: var(--cor-fundo);
   --blob-rastro-opacidade: 0.28;
+
   --estrela-url: url("../assets/icons/estrela.svg");
   --estrela-tamanho: 20;
   --estrela-topo: 10;
   --estrela-direita: -3;
   --estrela-giro: 10s;
+
   --suave: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -662,7 +666,6 @@ body {
   top: -24px;
   right: -18px;
   width: 58px;
-  animation: girar var(--estrela-giro) linear infinite;
 }
 
 .projeto-corpo {
@@ -1074,13 +1077,5 @@ body {
 
   .contato-rodape {
     margin-top: 48px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  ::before,
-  ::after {
-    animation: none !important;
   }
 }
