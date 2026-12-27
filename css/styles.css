@@ -971,6 +971,31 @@ body {
   outline-offset: 4px;
 }
 
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--cor-borda) var(--cor-fundo);
+}
+
+::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cor-fundo);
+  border-left: 2px solid var(--cor-borda);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cor-borda);
+  border: 3px solid var(--cor-fundo);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cor-shadow);
+}
+
 @keyframes desgrudar {
   from {
     opacity: 0;
