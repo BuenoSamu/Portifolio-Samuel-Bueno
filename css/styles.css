@@ -1079,3 +1079,63 @@ body {
     margin-top: 48px;
   }
 }
+
+@media (max-width: 1232px) {
+  .selo {
+    right: -12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contato-card {
+    gap: 12px;
+    padding: 16px 14px;
+  }
+
+  .contato-icone {
+    width: 44px;
+    height: 44px;
+  }
+
+  .contato-valor {
+    font-size: clamp(0.78rem, 3.7vw, 0.95rem);
+  }
+}
+
+@media (max-width: 370px) {
+  .nav-lista {
+    gap: 2px;
+  }
+
+  .nav-lista a {
+    gap: 5px;
+    padding: 8px 9px;
+    font-size: 0.9rem;
+  }
+
+  .container-principal {
+    padding-inline: 16px;
+  }
+
+  .conteudo-texto h1 {
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
+
+@media (min-width: 801px) and (max-height: 480px) {
+  #inicio {
+    padding-top: 72px;
+  }
+}
+
+@media (pointer: coarse) {
+  .nav-lista a {
+    padding-block: 13px;
+  }
+
+  .contato-rodape a {
+    padding-block: 14px;
+    margin-block: -14px;
+  }
+}

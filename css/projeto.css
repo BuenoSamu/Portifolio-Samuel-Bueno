@@ -115,6 +115,7 @@
 
 .pj-tipo-github {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 16px;
 }
@@ -216,5 +217,12 @@
 @media (max-width: 700px) {
   .pj-outros .grade-projetos {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (pointer: coarse) {
+  .pj .pj-voltar {
+    padding-block: 10px;
+    margin-block: -10px 46px;
   }
 }
